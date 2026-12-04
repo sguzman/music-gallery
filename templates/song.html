@@ -38,31 +38,19 @@
     <button id="pause">Ⅱ Pause</button>
     <button id="stop">■ Stop</button>
     <label class="range">Tempo <input id="tempo" type="range"><b id="tempoOut">—</b></label>
-    <label class="range">Ring <input id="gate" type="range" min="35" max="105" value="86"><b id="gateOut">86%</b></label>
-    <select id="instrument" aria-label="Instrument"></select>
     <button id="loop">↻ Loop</button>
     <button id="midi">⇩ MIDI</button>
   </section>
 
-  <section class="version-switch" aria-label="Rendition view">
-    <div class="version-tabs" role="tablist">
-      <button id="fullView" role="tab" aria-selected="false">Full rendition</button>
-      <button id="practiceView" role="tab" aria-selected="true">Practice sections</button>
-    </div>
-    <span id="viewDescription"></span>
-  </section>
-
-  <div id="sectionButtons" class="section-buttons"></div>
 
   <div class="statusline">
-    <label id="salvageWrap" class="toggle-control"><input id="salvage" type="checkbox"> ★ Salvage notes only</label>
     <label id="followWrap" class="toggle-control" hidden><input id="followCursor" type="checkbox" checked> Track cursor</label>
     <span id="status">Loading…</span>
     <div class="progress"><div id="progress"></div></div>
     <span id="counter">0 / 0</span>
   </div>
 
-  <section id="tabs" class="card tab-wrap"></section>
+  <section id="score" class="card full-score-view"></section>
 
   <div id="helpText" class="card help"></div>
 
@@ -74,7 +62,7 @@
   </details>
 
   <footer class="footer">
-    <span>Segmented practice arrangement + provenance-backed full rendition when available.</span>
+    <span>Source-backed MIDI arrangements and synchronized multitrack playback.</span>
     <span><a href="../../data/song.schema.json" target="_blank">JSON schema</a></span>
   </footer>
 </main>

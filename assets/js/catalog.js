@@ -1,4 +1,4 @@
-const state = { q:"", category:"", era:"", sourceMedium:"", difficulty:"", meter:"", composer:"", maxFret:"", timingConfidence:"", sort:"title", fullOnly:true };
+const state = { q:"", category:"", era:"", sourceMedium:"", meter:"", composer:"", sort:"title" };
 let catalog = [];
 
 const $ = s => document.querySelector(s);
@@ -22,29 +22,24 @@ function passes(song){
     const q = norm(state.q);
     if(!norm(song.searchText).includes(q)) return false;
   }
-  for(const key of ["category","era","sourceMedium","difficulty","meter","composer","timingConfidence"]){
+  for(const key of ["category","era","sourceMedium","meter","composer"]){
     if(state[key]){
-      const value = key==="difficulty" ? song.difficulty.label : song[key];
+      const value = song[key];
       if(String(value)!==String(state[key])) return false;
     }
   }
-  if(state.maxFret && Number(song.maxFret) > Number(state.maxFret)) return false;
-  if(state.fullOnly && !song.hasFullRendition) return false;
   return true;
 }
 function sortSongs(items){
   const copy=[...items];
   if(state.sort==="composer") copy.sort((a,b)=>a.composer.localeCompare(b.composer)||a.displayTitle.localeCompare(b.displayTitle));
-  else if(state.sort==="difficulty") copy.sort((a,b)=>a.difficulty.rating-b.difficulty.rating||a.maxFret-b.maxFret);
   else if(state.sort==="tempo") copy.sort((a,b)=>a.defaultBpm-b.defaultBpm);
-  else if(state.sort==="maxFret") copy.sort((a,b)=>a.maxFret-b.maxFret);
   else copy.sort((a,b)=>a.displayTitle.localeCompare(b.displayTitle));
   return copy;
 }
 function render(){
   const filtered=sortSongs(catalog.filter(passes));
-  const fullCount=catalog.filter(song=>song.hasFullRendition).length;
-  $("#resultCount").textContent=state.fullOnly?`${filtered.length} shown · ${fullCount} Full Renditions · ${catalog.length} total`:`${filtered.length} of ${catalog.length} songs`;
+  $("#resultCount").textContent=`${filtered.length} of ${catalog.length} MIDI arrangements`;
   const host=$("#songGrid");
   if(!filtered.length){
     host.innerHTML=`<div class="card empty" style="grid-column:1/-1">No songs match those filters. Try clearing one or searching a broader term.</div>`;
@@ -58,12 +53,9 @@ function render(){
       <div class="composer">${song.composer}${song.franchise?` · ${song.franchise}`:""}</div>
       <p>${song.description}</p>
       <div class="card-stats">
-        <span class="stat">${song.difficulty.label}</span>
         <span class="stat">${song.meter}</span>
         <span class="stat">${song.defaultBpm} BPM</span>
-        <span class="stat">max fret ${song.maxFret}</span>
-        <span class="stat">timing ${song.timingConfidence}</span>
-        <span class="stat">${song.hasFullRendition?"Full rendition":"Practice only"}</span>
+        <span class="stat">${song.trackCount} tracks</span>
       </div>
       <div class="card-tags">${tags.map(t=>`<span>#${t.replaceAll(" ","-")}</span>`).join("")}</div>
     </a>`;
@@ -71,14 +63,12 @@ function render(){
 }
 function bind(){
   $("#q").addEventListener("input",e=>{state.q=e.target.value;render();});
-  $("#fullOnly").addEventListener("change",e=>{state.fullOnly=e.target.checked;render();});
-  ["category","era","sourceMedium","difficulty","meter","composer","timingConfidence","maxFret","sort"].forEach(key=>{
+  ["category","era","sourceMedium","meter","composer","sort"].forEach(key=>{
     $("#"+key).addEventListener("change",e=>{state[key]=e.target.value;render();});
   });
   $("#clear").addEventListener("click",()=>{
-    Object.assign(state,{q:"",category:"",era:"",sourceMedium:"",difficulty:"",meter:"",composer:"",maxFret:"",timingConfidence:"",sort:"title",fullOnly:false});
+    Object.assign(state,{q:"",category:"",era:"",sourceMedium:"",meter:"",composer:"",sort:"title"});
     $("#q").value="";
-    $("#fullOnly").checked=false;
     document.querySelectorAll(".filters select").forEach(s=>s.value="");
     $("#sort").value="title";
     render();
@@ -86,14 +76,12 @@ function bind(){
 }
 async function init(){
   const data=await fetch("./data/catalog.json").then(r=>r.json());
-  catalog=data.songs;
+  catalog=data.songs.filter(song=>song.hasFullRendition);
   fillSelect("#category",unique("category"),"categories");
   fillSelect("#era",unique("era"),"eras");
   fillSelect("#sourceMedium",unique("sourceMedium"),"sources");
-  fillSelect("#difficulty",[...new Set(catalog.map(s=>s.difficulty.label))].sort(),"difficulty levels");
   fillSelect("#meter",unique("meter"),"meters");
   fillSelect("#composer",unique("composer"),"composers");
-  fillSelect("#timingConfidence",unique("timingConfidence"),"timing confidence");
   bind(); render();
 }
 init().catch(err=>{

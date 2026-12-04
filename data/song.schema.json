@@ -1,20 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://sguzman.github.io/music-gallery/data/song.schema.json",
-  "title": "Music Gallery Song",
+  "title": "Music Gallery MIDI arrangement",
   "type": "object",
   "required": [
     "schemaVersion",
     "slug",
     "identity",
     "origin",
-    "arrangement",
-    "musical",
-    "playback",
     "taxonomy",
-    "verification",
     "presentation",
-    "sections"
+    "fullVersion"
   ],
   "properties": {
     "schemaVersion": {
@@ -40,74 +36,7 @@
         "sourceMedium"
       ]
     },
-    "arrangement": {
-      "type": "object",
-      "required": [
-        "type",
-        "targetInstrument",
-        "tuning",
-        "difficulty",
-        "handPositions"
-      ]
-    },
-    "musical": {
-      "type": "object",
-      "description": "Timing grid. defaultBpm is a quarter-note-equivalent tempo. unitsPerQuarter declares how many event-grid units equal one quarter note; playback seconds per event unit are 60 / defaultBpm / unitsPerQuarter.",
-      "required": [
-        "meter",
-        "tempoUnit",
-        "unitsPerQuarter",
-        "defaultBpm",
-        "bpmRange"
-      ],
-      "properties": {
-        "meter": {
-          "type": "string"
-        },
-        "tempoUnit": {
-          "type": "string",
-          "description": "Human-readable source/original tempo-unit note when useful."
-        },
-        "unitsPerQuarter": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Number of event-grid units per quarter note. Example: 2 means each event unit is an eighth-note-equivalent at constant tempo."
-        },
-        "defaultBpm": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Quarter-note-equivalent BPM used by the site clock."
-        },
-        "bpmRange": {
-          "type": "array",
-          "prefixItems": [
-            {
-              "type": "number",
-              "exclusiveMinimum": 0
-            },
-            {
-              "type": "number",
-              "exclusiveMinimum": 0
-            }
-          ],
-          "minItems": 2,
-          "maxItems": 2,
-          "description": "Recommended/reference musical tempo range. This is metadata for practice/source context, not the hard transport-control limit."
-        }
-      }
-    },
-    "playback": {
-      "type": "object",
-      "required": [
-        "instrumentOptions",
-        "midiExport",
-        "synchronizedHighlighting"
-      ]
-    },
     "taxonomy": {
-      "type": "object"
-    },
-    "verification": {
       "type": "object"
     },
     "presentation": {
@@ -117,167 +46,11 @@
         "description"
       ]
     },
-    "sections": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/section"
-      }
-    },
-    "parts": {
-      "type": "array",
-      "description": "Optional simultaneous musical parts for mini-orchestra playback. Legacy melody-only songs omit this and use top-level sections.",
-      "items": {
-        "$ref": "#/$defs/part"
-      }
-    },
     "fullVersion": {
       "$ref": "#/$defs/fullVersion"
     }
   },
   "$defs": {
-    "event": {
-      "type": "object",
-      "required": [
-        "type",
-        "start",
-        "duration"
-      ],
-      "properties": {
-        "type": {
-          "enum": [
-            "note",
-            "rest"
-          ]
-        },
-        "start": {
-          "type": "number",
-          "minimum": 0
-        },
-        "duration": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "string": {
-          "enum": [
-            "e",
-            "B",
-            "G",
-            "D",
-            "A",
-            "E"
-          ]
-        },
-        "stringIndex": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 5
-        },
-        "fret": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "midi": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 127
-        },
-        "position": {
-          "enum": [
-            "open",
-            "low",
-            "mid",
-            "upper",
-            "high"
-          ]
-        },
-        "anchor": {
-          "type": "boolean"
-        }
-      }
-    },
-    "measure": {
-      "type": "object",
-      "required": [
-        "label",
-        "duration",
-        "events"
-      ],
-      "properties": {
-        "label": {
-          "type": "string"
-        },
-        "duration": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "events": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/event"
-          }
-        }
-      }
-    },
-    "section": {
-      "type": "object",
-      "required": [
-        "id",
-        "name",
-        "measures"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "measures": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/measure"
-          }
-        }
-      }
-    },
-    "part": {
-      "type": "object",
-      "required": [
-        "id",
-        "name",
-        "sections"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "role": {
-          "type": "string"
-        },
-        "defaultInstrument": {
-          "type": "string"
-        },
-        "enabled": {
-          "type": "boolean"
-        },
-        "tab": {
-          "type": "boolean",
-          "description": "Whether this part drives the visible guitar-tab cursor."
-        },
-        "sections": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/section"
-          }
-        }
-      }
-    },
     "fullEvent": {
       "type": "object",
       "required": [

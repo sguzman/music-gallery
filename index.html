@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive source-backed music specimens with complete Full Renditions showcased by default, synchronized playback, score views, practice layers, and MIDI export.">
-<title>Music Gallery — Full Rendition Showcase</title>
+<meta name="description" content="Source-backed MIDI arrangements, synchronized playback, multitrack score views, and MIDI export.">
+<title>Music Gallery — MIDI arrangements</title>
 <link rel="stylesheet" href="./assets/css/site.css">
 </head>
 <body>
@@ -18,14 +18,13 @@
   </nav>
 
   <header class="hero">
-    <div class="eyebrow">Full rendition showcase</div>
+    <div class="eyebrow">MIDI arrangement library</div>
     <h1>Music Gallery</h1>
-    <p class="lede">A searchable library of source-backed interactive music specimens. The showcase hides incomplete and Practice-only entries by default so the main gallery represents songs with complete Full Renditions; uncheck the filter below whenever you want to inspect everything.</p>
+    <p class="lede">Explore complete, source-backed MIDI arrangements with interactive multitrack scores, synchronized playback, live mixing and downloadable MIDI.</p>
     <div class="badges">
-      <span class="badge">Complete Full Renditions first</span>
+      <span class="badge">Complete arrangements</span>
       <span class="badge">Multitrack score views</span>
       <span class="badge">Synchronized playback</span>
-      <span class="badge">Practice layers</span>
       <span class="badge">MIDI export</span>
       <span class="badge">Rich JSON metadata</span>
     </div>
@@ -35,35 +34,26 @@
     <div class="searchrow">
       <label class="searchbox" aria-label="Search songs">
         <span>⌕</span>
-        <input id="q" type="search" placeholder="Search title, composer, franchise, mood, genre, technique, era, key…">
+        <input id="q" type="search" placeholder="Search title, composer, franchise, mood, genre, era, key…">
       </label>
       <select id="sort" aria-label="Sort">
         <option value="title">Sort: title</option>
         <option value="composer">Sort: composer</option>
-        <option value="difficulty">Sort: easiest</option>
         <option value="tempo">Sort: tempo</option>
-        <option value="maxFret">Sort: max fret</option>
       </select>
-      <label class="showcase-toggle" title="Hide Practice-only and incomplete specimens">
-        <input id="fullOnly" type="checkbox" checked>
-        <span>Full rendition only</span>
-      </label>
-      <button id="clear" type="button">Show all / clear</button>
+      <button id="clear" type="button">Clear filters</button>
     </div>
 
     <div class="filters">
       <div class="filter"><label>Category<select id="category"></select></label></div>
       <div class="filter"><label>Era<select id="era"></select></label></div>
       <div class="filter"><label>Source<select id="sourceMedium"></select></label></div>
-      <div class="filter"><label>Difficulty<select id="difficulty"></select></label></div>
       <div class="filter"><label>Meter<select id="meter"></select></label></div>
       <div class="filter"><label>Composer<select id="composer"></select></label></div>
-      <div class="filter"><label>Timing confidence<select id="timingConfidence"></select></label></div>
-      <div class="filter"><label>Maximum fret<select id="maxFret"><option value="">Any</option><option value="3">≤ 3</option><option value="5">≤ 5</option><option value="8">≤ 8</option><option value="10">≤ 10</option></select></label></div>
     </div>
   </section>
 
-  <div class="resultbar"><span id="resultCount">Loading…</span><span>Full Rendition filter is on by default; uncheck it or use “Show all / clear” to reveal every specimen.</span></div>
+  <div class="resultbar"><span id="resultCount">Loading…</span><span>Only available, complete arrangements appear in the listening library.</span></div>
   <section id="songGrid" class="song-grid" aria-live="polite"></section>
 
   <footer class="footer">

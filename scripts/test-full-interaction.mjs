@@ -47,28 +47,27 @@ assert.ok(js.includes('check.onchange=()=>setTrackEnabledLive(track,ti,check.che
 assert.ok(js.includes('setAllTracksLive(true)')&&js.includes('setAllTracksLive(false)'),"all-on/all-off must be live");
 assert.ok(js.includes('seekFullToUnits((x/rect.width)*total)'),"staff click must seek");
 assert.ok(js.includes('note.onclick=ev=>{ev.stopPropagation();seekFullToUnits(e.start);'),"note click must seek");
-assert.ok(js.includes('gate=viewMode==="full"?1:'),"full score playback must use notated note length rather than practice gate");
+assert.ok(js.includes('gate=1,candidates='),"full score playback must use notated note length rather than practice gate");
 assert.ok(js.includes('function voiceTone'),"vocal source parts must not be rendered with the violin oscillator path");
 assert.ok(js.includes('const voiceBody=audio.createBiquadFilter()'),"vocal synth must include a broadband body path instead of relying only on narrow formant filters");
 assert.ok(js.includes('score-playhead'),"full score must expose a visible playhead");
-assert.ok(js.includes('viewMode=fullAvailable()?"full":"practice"'),"songs with an available Full Rendition must open directly in the Full Rendition view");
-assert.ok(songTemplate.indexOf('id="fullView"')<songTemplate.indexOf('id="practiceView"'),"Full Rendition tab must be presented before Practice sections");
+assert.ok(!js.includes("renderPractice")&&js.includes("fullAvailable()?renderFull():renderFullPending()"),"Only full scores are rendered");
+assert.ok(!songTemplate.includes("practiceView")&&!songTemplate.includes("version-switch"),"No practice switch remains");
 assert.ok(songTemplate.includes('id="followCursor" type="checkbox" checked'),"song pages must expose a default-on Track cursor toggle");
 assert.ok(js.includes('FOLLOW_CURSOR_KEY="music-gallery:follow-cursor"'),"Track cursor preference must persist across song pages");
 assert.ok(js.includes('function followFullPlayhead(force=false)'),"full playback must have viewport-follow logic");
 assert.ok(js.includes('scroll.scrollLeft=Math.max(0,Math.min(scroll.scrollWidth-scroll.clientWidth,next))'),"cursor tracking must actually move the score viewport");
 assert.ok(js.includes('if(playing&&followCursorEnabled())followFullPlayhead();'),"playhead updates must drive viewport tracking only while enabled");
 assert.ok(js.includes('follow.onchange=()=>{saveFollowCursorPreference();if(follow.checked)followFullPlayhead(true);}'),"turning cursor tracking off must stop follow behavior and turning it on must immediately reacquire the playhead");
-assert.ok(js.includes('full.disabled=false'),"non-ingested full-rendition states must remain inspectable rather than disabled");
+assert.ok(js.includes("fullAvailable()?renderFull():renderFullPending()"),"Pending evidence remains inspectable");
 assert.ok(js.includes('function renderFullPending'),"non-ingested full-rendition states need an explicit evidence/status surface");
 assert.ok(js.includes('const env=envelope(start,seconds,.14*level,.02,.36,destination)'),"voice synth must use normalized output gain rather than overpowering accompaniment");
 assert.equal(schubert.fullVersion.tracks.find(t=>t.id==="voice").level,1.05,"Schubert voice mix must not retain the old 1.55 overboost");
 
-assert.ok(buildPy.includes('"hasFullRendition":song.get("fullVersion",{}).get("status")=="available"'),"catalog summaries must expose Full Rendition availability");
-assert.ok(catalogJs.includes('fullOnly:true'),"main catalog must default to the Full Rendition showcase");
-assert.ok(catalogJs.includes('if(state.fullOnly && !song.hasFullRendition) return false;'),"Practice-only/incomplete songs must be filtered by default");
-assert.ok(indexHtml.includes('id="fullOnly" type="checkbox" checked'),"main page must provide an obvious checked Full Rendition-only toggle");
-assert.ok(indexHtml.includes('Show all / clear'),"main page must provide an easy escape from the default showcase filter");
+assert.ok(buildPy.includes('"hasFullRendition": True'),"Catalog admits only complete arrangements");
+assert.ok(catalogJs.includes("data.songs.filter(song=>song.hasFullRendition)"),"Catalog contains only available arrangements");
+assert.ok(!indexHtml.includes('id="fullOnly"'),"No incomplete/practice toggle");
+assert.ok(indexHtml.includes("Clear filters"),"Search filters remain resettable");
 
 assert.ok(js.includes('async function loadFullArtifact()'),"song pages must support external normalized Full Rendition artifacts");
 assert.ok(js.includes('await loadFullArtifact();'),"external Full Rendition must load before track-state/render initialization");
